@@ -3,10 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="RogueBreakout.MainPage">
 
-    <ScrollView>
-        <VerticalStackLayout>
-
-        </VerticalStackLayout>
-    </ScrollView>
+    <!-- The blank canvas the whole game is drawn on -->
+    <GraphicsView x:Name="GameView" />
 
 </ContentPage>

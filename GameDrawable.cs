@@ -7,6 +7,12 @@
 public class GameDrawable : IDrawable
 {
     /// <summary>
+    /// Temporary test value: x position of the white bar.
+    /// Proves the game loop is redrawing. Will be replaced by a Paddle class.
+    /// </summary>
+    public float TestX { get; set; } = 100;
+
+    /// <summary>
     /// Called by MAUI every time the GraphicsView is redrawn
     /// (e.g. when we call Invalidate() from the game loop later).
     /// </summary>
@@ -19,7 +25,7 @@ public class GameDrawable : IDrawable
 
         //Test shape to see if drawing works
         canvas.FillColor = Colors.White;
-        canvas.FillRectangle(100, 100, 80, 15);
+        canvas.FillRectangle(TestX, 100, 80, 15);
     }
 
 }
