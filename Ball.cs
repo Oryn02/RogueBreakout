@@ -34,4 +34,24 @@ public class Ball
         X += VelocityX;
         Y += VelocityY;
     }
+
+    /// <summary>
+    /// Checks to see if the ball is outside the playable area
+    /// and adjusts velocity to move it back into the area.
+    /// Forces the direction rather than flipping it, so the ball can't get stuck inside a wall.
+    /// </summary>
+    /// <param name="width">Right hand side of the play area (x position of the right wall)</param>
+    /// <param name="height">Bottom of the play area (Y position of the Bottom wall)</param>
+    public void BounceOffWalls(float width, float height)
+    {
+        if (X - Radius <= 0)
+            VelocityX = Math.Abs(VelocityX);
+        else if (X + Radius >= width)
+            VelocityX = -Math.Abs(VelocityX);
+
+        if (Y - Radius <= 0)
+            VelocityY = Math.Abs(VelocityY);
+        else if (Y + Radius >= height)
+            VelocityY = -Math.Abs(VelocityY);
+    }
 }

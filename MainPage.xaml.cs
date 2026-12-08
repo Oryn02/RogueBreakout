@@ -28,7 +28,14 @@ public partial class MainPage : ContentPage
     /// </summary>
     private void OnGameTick(object? sender, EventArgs e)
     {
+        if (GameView.Width <= 0 || GameView.Height <= 0)
+        {
+            return;
+        }
+
         _drawable.GameBall.Move();
+
+        _drawable.GameBall.BounceOffWalls((float)GameView.Width,(float)GameView.Height);
 
         //DRAW - request a redraw
         GameView.Invalidate();
