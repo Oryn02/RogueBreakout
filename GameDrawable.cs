@@ -7,10 +7,11 @@
 public class GameDrawable : IDrawable
 {
     /// <summary>
-    /// Temporary test value: x position of the white bar.
-    /// Proves the game loop is redrawing. Will be replaced by a Paddle class.
+    /// The ball being drawn. Read-only property: the ball object
+    /// itself never gets replaced, only its values change.
+    /// (Temporary home: this will move to a game engine class later.)
     /// </summary>
-    public float TestX { get; set; } = 100;
+    public Ball GameBall { get; } = new Ball(200, 400);
 
     /// <summary>
     /// Called by MAUI every time the GraphicsView is redrawn
@@ -23,9 +24,9 @@ public class GameDrawable : IDrawable
         canvas.FillColor = Colors.Black;
         canvas.FillRectangle(dirtyRect);
 
-        //Test shape to see if drawing works
+        // // Ball: circles are drawn from their CENTRE, using a radius
         canvas.FillColor = Colors.White;
-        canvas.FillRectangle(TestX, 100, 80, 15);
+        canvas.FillCircle(GameBall.X, GameBall.Y, GameBall.Radius);
     }
 
 }

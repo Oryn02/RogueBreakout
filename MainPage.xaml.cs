@@ -28,8 +28,9 @@ public partial class MainPage : ContentPage
     /// </summary>
     private void OnGameTick(object? sender, EventArgs e)
     {
-        _drawable.TestX += 2;
+        _drawable.GameBall.Move();
 
+        //DRAW - request a redraw
         GameView.Invalidate();
     }
         
