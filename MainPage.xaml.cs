@@ -8,9 +8,10 @@ namespace RogueBreakout;
 /// </summary>
 public partial class MainPage : ContentPage
 {
-    private readonly GameDrawable _drawable = new GameDrawable();
+    private readonly GameDrawable _drawable;
     private readonly IDispatcherTimer _gameTimer;
     private readonly Stopwatch _stopwatch = new Stopwatch();
+    private GameState _state = new GameState();
 
     // Tracks whether the paddle has been centred yet.
     // Done once in the game loop, because the screen size is 0 when the page first loads.
@@ -22,6 +23,8 @@ public partial class MainPage : ContentPage
     public MainPage()
     {
         InitializeComponent();
+
+        _drawable = new GameDrawable(_state);
 
         GameView.Drawable = _drawable;
 
@@ -60,19 +63,19 @@ public partial class MainPage : ContentPage
 
         if (!_paddlePlaced)
         {
-            _drawable.GamePaddle.MoveTo((float)GameView.Width / 2, (float)GameView.Width);
+            _state.GamePaddle.MoveTo((float)GameView.Width / 2, (float)GameView.Width);
             _paddlePlaced = true;
         }
 
-        _drawable.GamePaddle.Y = (float)GameView.Height - 40;
+        _state.GamePaddle.Y = (float)GameView.Height - 40;
 
-        _drawable.GamePaddle.KeepInBounds((float)GameView.Width);
+        _state.GamePaddle.KeepInBounds((float)GameView.Width);
 
-        _drawable.GameBall.Move(dt);
+        _state.GameBall.Move(dt);
 
-        _drawable.GameBall.BounceOffWalls((float)GameView.Width,(float)GameView.Height);
+        _state.GameBall.BounceOffWalls((float)GameView.Width,(float)GameView.Height);
 
-        _drawable.GameBall.BounceOffPaddle(_drawable.GamePaddle);
+        _state.GameBall.BounceOffPaddle(_state.GamePaddle);
 
         //DRAW - request a redraw
         GameView.Invalidate();
@@ -87,7 +90,7 @@ public partial class MainPage : ContentPage
     private void OnTouch(object sender, TouchEventArgs e)
     {
         float fingerX = e.Touches[0].X;
-        _drawable.GamePaddle.MoveTo(fingerX, (float)GameView.Width);
+        _state.GamePaddle.MoveTo(fingerX, (float)GameView.Width);
     }
         
 }
