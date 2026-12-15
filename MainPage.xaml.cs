@@ -1,4 +1,6 @@
-﻿namespace RogueBreakout;
+﻿using System.Diagnostics;
+
+namespace RogueBreakout;
 
 /// <summary>
 /// The main game page. Hosts the GraphicsView, runs the game loop
@@ -8,6 +10,7 @@ public partial class MainPage : ContentPage
 {
     private readonly GameDrawable _drawable = new GameDrawable();
     private readonly IDispatcherTimer _gameTimer;
+    private readonly Stopwatch _stopwatch = new Stopwatch();
 
     // Tracks whether the paddle has been centred yet.
     // Done once in the game loop, because the screen size is 0 when the page first loads.
@@ -29,15 +32,27 @@ public partial class MainPage : ContentPage
 
         _gameTimer.Tick += OnGameTick;
 
+        _stopwatch.Start();
+
         _gameTimer.Start();
     }
 
     /// <summary>
     /// Runs once per frame.
-    /// updates the game state, then requests a redraw.
+    /// Measures dt then resets stopwatch timer (dt is capped at 0.05 seconds).
+    /// Guard for if GameView has no size yet, if so, we skip the loop and retry.
+    /// Updates the game state - Paddle, ball position and if in boundaries or collisions detected, then requests a redraw.
     /// </summary>
     private void OnGameTick(object? sender, EventArgs e)
     {
+        float dt = (float)_stopwatch.Elapsed.TotalSeconds;
+        _stopwatch.Restart();
+
+        if (dt >= 0.05f)
+        {
+            dt = 0.05f;
+        }
+
         if (GameView.Width <= 0 || GameView.Height <= 0)
         {
             return;
@@ -53,7 +68,7 @@ public partial class MainPage : ContentPage
 
         _drawable.GamePaddle.KeepInBounds((float)GameView.Width);
 
-        _drawable.GameBall.Move();
+        _drawable.GameBall.Move(dt);
 
         _drawable.GameBall.BounceOffWalls((float)GameView.Width,(float)GameView.Height);
 
