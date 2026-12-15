@@ -13,8 +13,8 @@ public class Ball
 
     //Pixels moved per tick. Negative Y = moving up (Y grows downward).
     //These need setters because collisions will flip them later.
-    public float VelocityX { get; set; } = 4;
-    public float VelocityY { get; set; } = -4;
+    public float VelocityX { get; set; } = 8;
+    public float VelocityY { get; set; } = -8;
 
     /// <summary>
     /// Creates a ball at a starting position.
@@ -53,5 +53,17 @@ public class Ball
             VelocityY = Math.Abs(VelocityY);
         else if (Y + Radius >= height)
             VelocityY = -Math.Abs(VelocityY);
+    }
+
+    public void BounceOffPaddle(Paddle paddle)
+    {
+        if (Y + Radius >= paddle.Y                  // 1. the ball's bottom reached the paddle's top
+            && X >= paddle.X                        // 2a. past the paddle's left end
+            && X <= paddle.X + paddle.Width         // 2b. before the paddle's right end
+            && VelocityY > 0                        // 3. moving down (not already bouncing up)
+            && Y - Radius <= paddle.Y + paddle.Height)                       
+        {
+            VelocityY = -Math.Abs(VelocityY);       // send it back UP
+        }
     }
 }

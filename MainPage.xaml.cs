@@ -1,13 +1,21 @@
-﻿using Microsoft.Maui.Layouts;
+﻿namespace RogueBreakout;
 
-namespace RogueBreakout;
-
+/// <summary>
+/// The main game page. Hosts the GraphicsView, runs the game loop
+/// and handles player input (touch on Android, mouse on Windows).
+/// </summary>
 public partial class MainPage : ContentPage
 {
     private readonly GameDrawable _drawable = new GameDrawable();
     private readonly IDispatcherTimer _gameTimer;
+
+    // Tracks whether the paddle has been centred yet.
+    // Done once in the game loop, because the screen size is 0 when the page first loads.
     private bool _paddlePlaced = false;
 
+    /// <summary>
+    /// Sets up the drawable and starts the game loop timer.
+    /// </summary>
     public MainPage()
     {
         InitializeComponent();
@@ -49,10 +57,18 @@ public partial class MainPage : ContentPage
 
         _drawable.GameBall.BounceOffWalls((float)GameView.Width,(float)GameView.Height);
 
+        _drawable.GameBall.BounceOffPaddle(_drawable.GamePaddle);
+
         //DRAW - request a redraw
         GameView.Invalidate();
     }
 
+    /// <summary>
+    /// Called when the player touches, drags or hovers over the game screen.
+    /// Moves the paddle so it's centred under the finger/mouse.
+    /// </summary>
+    /// <param name="sender">The GraphicsView that was touched (not used).</param>
+    /// <param name="e">Touch info, including where the finger/mouse is.</param>
     private void OnTouch(object sender, TouchEventArgs e)
     {
         float fingerX = e.Touches[0].X;
