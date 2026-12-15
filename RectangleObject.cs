@@ -4,7 +4,9 @@ using System.Text;
 
 namespace RogueBreakout
 {
-    internal class RectangleObject
+    public abstract class RectangleObject : GameObject
     {
+        public float Width { get; set; }
+        public float Height { get; set; }
     }
 }

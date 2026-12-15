@@ -8,24 +8,22 @@ namespace RogueBreakout
     /// The player-controlled paddle at the bottom of the screen.
     /// It follows the player's finger/mouse horizontally and bounces the ball back up.
     /// </summary>
-    public class Paddle
+    public class Paddle : RectangleObject
     {
 
-        public float X { get; set; }
-        public float Y { get; set; }
-
-        public float Width { get; set; } = 100;
-        public float Height { get; set; } = 15;
-
         /// <summary>
-        /// Creates the paddle at a starting position, using the default size.
+        /// Creates the paddle at a starting position and size.
         /// </summary>
         /// <param name="startX">Starting X position (left edge).</param>
         /// <param name="startY">Starting Y position (top edge).</param>
+        /// <param name="width">Paddle width in pixels (default 100).</param>
+        /// <param name="height">Paddle height in pixels (default 15).</param>
         public Paddle(float startX, float startY, float width = 100, float height = 15)
         {
             X = startX;
             Y = startY;
+            Width = width;
+            Height = height;
         }
 
         /// <summary>

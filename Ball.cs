@@ -4,17 +4,14 @@
 /// Represents the ball - where it is, how big it is
 /// and how fast it moves per second
 /// </summary>
-public class Ball
+public class Ball : GameObject
 {
-    public float X { get; set; } 
-    public float Y { get; set; }
-
     public float Radius { get; set; } = 10;
 
-    /// <summary>Horizontal speed in pixels per second.</summary>
+    /// <summary> Horizontal speed in pixels per second.</summary>
     public float VelocityX { get; set; } = 240f;
 
-    /// <summary>Vertical speed in pixels per second. Negative = moving up.</summary>
+    /// <summary> Vertical speed in pixels per second. Negative = moving up.</summary>
     public float VelocityY { get; set; } = -240f;
 
     /// <summary>
