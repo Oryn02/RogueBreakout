@@ -42,8 +42,7 @@ public class Ball : GameObject
     /// Forces the direction rather than flipping it, so the ball can't get stuck inside a wall.
     /// </summary>
     /// <param name="width">Right hand side of the play area (x position of the right wall)</param>
-    /// <param name="height">Bottom of the play area (Y position of the Bottom wall)</param>
-    public void BounceOffWalls(float width, float height)
+    public void BounceOffWalls(float width)
     {
         if (X - Radius <= 0)
             VelocityX = Math.Abs(VelocityX);
@@ -52,8 +51,6 @@ public class Ball : GameObject
 
         if (Y - Radius <= 0)
             VelocityY = Math.Abs(VelocityY);
-        else if (Y + Radius >= height)
-            VelocityY = -Math.Abs(VelocityY);
     }
 
     /// <summary>
@@ -71,5 +68,22 @@ public class Ball : GameObject
         {
             VelocityY = -Math.Abs(VelocityY);           // send it back UP
         }
+    }
+
+    public bool HasFallenOff(float screenHeight)
+    {
+        if (Y - Radius >= screenHeight)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    public void Reset(float startX, float startY)
+    {
+        X = startX;
+        Y = startY;
+        VelocityY = -Math.Abs(VelocityY);
     }
 }

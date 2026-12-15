@@ -61,6 +61,11 @@ public partial class MainPage : ContentPage
             return;
         }
 
+        if (_state.IsGameOver)
+        {
+            return;
+        }
+
         if (!_paddlePlaced)
         {
             _state.GamePaddle.MoveTo((float)GameView.Width / 2, (float)GameView.Width);
@@ -73,7 +78,22 @@ public partial class MainPage : ContentPage
 
         _state.GameBall.Move(dt);
 
-        _state.GameBall.BounceOffWalls((float)GameView.Width,(float)GameView.Height);
+        if (_state.GameBall.HasFallenOff((float)GameView.Height))
+        {
+            _state.Lives--;
+            if (_state.Lives <= 0)
+            {
+                _state.IsGameOver = true;
+            }
+            else
+            {
+                _state.GameBall.Reset(_state.GamePaddle.X + _state.GamePaddle.Width / 2, _state.GamePaddle.Y - 30);
+            }
+            
+            Debug.WriteLine($"Lives: {_state.Lives}");
+        }
+
+        _state.GameBall.BounceOffWalls((float)GameView.Width);
 
         _state.GameBall.BounceOffPaddle(_state.GamePaddle);
 
