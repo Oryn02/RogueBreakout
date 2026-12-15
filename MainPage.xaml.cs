@@ -1,10 +1,12 @@
-﻿namespace RogueBreakout;
+﻿using Microsoft.Maui.Layouts;
+
+namespace RogueBreakout;
 
 public partial class MainPage : ContentPage
 {
     private readonly GameDrawable _drawable = new GameDrawable();
-
     private readonly IDispatcherTimer _gameTimer;
+    private bool _paddlePlaced = false;
 
     public MainPage()
     {
@@ -32,6 +34,16 @@ public partial class MainPage : ContentPage
         {
             return;
         }
+
+        if (!_paddlePlaced)
+        {
+            _drawable.GamePaddle.MoveTo((float)GameView.Width / 2, (float)GameView.Width);
+            _paddlePlaced = true;
+        }
+
+        _drawable.GamePaddle.Y = (float)GameView.Height - 40;
+
+        _drawable.GamePaddle.KeepInBounds((float)GameView.Width);
 
         _drawable.GameBall.Move();
 

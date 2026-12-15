@@ -12,6 +12,8 @@ public class GameDrawable : IDrawable
     /// (Temporary home: this will move to a game engine class later.)
     /// </summary>
     public Ball GameBall { get; } = new Ball(200, 400);
+    public Paddle GamePaddle { get; } = new Paddle(0, 0); // Placeholder position: the real position is set in the game loop once the screen size is known
+
 
     /// <summary>
     /// Called by MAUI every time the GraphicsView is redrawn
@@ -27,6 +29,9 @@ public class GameDrawable : IDrawable
         // // Ball: circles are drawn from their CENTRE, using a radius
         canvas.FillColor = Colors.White;
         canvas.FillCircle(GameBall.X, GameBall.Y, GameBall.Radius);
+
+        canvas.FillColor = Colors.White;
+        canvas.FillRectangle(GamePaddle.X, GamePaddle.Y, GamePaddle.Width, GamePaddle.Height);
     }
 
 }
