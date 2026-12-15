@@ -52,6 +52,12 @@ public partial class MainPage : ContentPage
         //DRAW - request a redraw
         GameView.Invalidate();
     }
+
+    private void OnTouch(object sender, TouchEventArgs e)
+    {
+        float fingerX = e.Touches[0].X;
+        _drawable.GamePaddle.MoveTo(fingerX, (float)GameView.Width);
+    }
         
 }
 

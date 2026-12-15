@@ -4,6 +4,9 @@
              x:Class="RogueBreakout.MainPage">
 
     <!-- The blank canvas the whole game is drawn on -->
-    <GraphicsView x:Name="GameView" />
+    <GraphicsView x:Name="GameView" 
+                  StartInteraction="OnTouch"
+                  DragInteraction="OnTouch"
+                  MoveHoverInteraction="OnTouch"/>
 
 </ContentPage>
