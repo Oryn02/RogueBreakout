@@ -42,6 +42,7 @@ namespace RogueBreakout
             float top = 60;
             float brickWidth = (screenWidth - (cols + 1) * gap) / cols; // fits the screen
             float brickHeight = 25;
+            Color[] rowColours = { Colors.Red, Colors.Orange, Colors.Yellow, Colors.LimeGreen, Colors.DodgerBlue };
 
             for (int row = 0; row < rows; row++) // was: row < 5
             {
@@ -49,8 +50,10 @@ namespace RogueBreakout
 
                 for (int col = 0; col < cols; col++) // was: col < 8
                 {
-                    float x = gap + col * (brickWidth + gap);
-                    Bricks.Add(new Brick(x, y, brickWidth, brickHeight));
+                    float x = gap + col * (brickWidth + gap);           // 1. work out position
+                    Brick brick = new Brick(x, y, brickWidth, brickHeight);  // 2. make the brick
+                    brick.BrickColor = rowColours[row];                 // 3. give it its row's colour
+                    Bricks.Add(brick);
                 }
             }
         }

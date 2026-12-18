@@ -15,6 +15,8 @@ namespace RogueBreakout
         /// <summary>Score the player gets for breaking this brick.</summary>
         public int Points { get; set; } = 10;
 
+        public Color BrickColor = Colors.Orange;
+
         /// <summary>
         /// Creates a brick at a position and size.
         /// </summary>

@@ -33,12 +33,11 @@ public class GameDrawable : IDrawable
     {
         canvas.FillColor = Colors.Black;
         canvas.FillRectangle(dirtyRect);
-        
-        canvas.FillColor = Colors.Orange;
 
         foreach (Brick brick in State.Bricks)
         {
-            
+
+            canvas.FillColor = brick.BrickColor;
             canvas.FillRectangle(brick.X, brick.Y, brick.Width, brick.Height);
         }
 
