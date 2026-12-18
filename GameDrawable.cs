@@ -50,6 +50,18 @@ public class GameDrawable : IDrawable
         canvas.FontSize = 20;
         canvas.DrawString($"Score: {State.Score}", 10, 30, HorizontalAlignment.Left);
         canvas.DrawString($"Lives: {State.Lives}", 200, 30, HorizontalAlignment.Left);
+
+        if (State.IsGameOver)
+        {
+            canvas.FontSize = 48;
+            canvas.DrawString("GAME OVER", dirtyRect.Width / 2, dirtyRect.Height / 2, HorizontalAlignment.Center);
+        }
+
+        if (State.IsLevelComplete)
+        {
+            canvas.FontSize = 48;
+            canvas.DrawString("LEVEL COMPLETE", dirtyRect.Width / 2, dirtyRect.Height / 2, HorizontalAlignment.Center);
+        }
     }
 
 }

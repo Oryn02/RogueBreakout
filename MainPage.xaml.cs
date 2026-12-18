@@ -61,7 +61,7 @@ public partial class MainPage : ContentPage
             return;
         }
 
-        if (_state.IsGameOver)
+        if (_state.IsGameOver || _state.IsLevelComplete)
         {
             return;
         }
