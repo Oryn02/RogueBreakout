@@ -70,6 +70,12 @@ public class Ball : GameObject
         }
     }
 
+    /// <summary>
+    /// Checks if the ball has fallen completely off the bottom of the screen.
+    /// Uses the top of the ball (Y - Radius), so it only counts once the whole ball is gone.
+    /// </summary>
+    /// <param name="screenHeight">Height of the play area (Y position of the bottom edge).</param>
+    /// <returns>True if the ball is fully below the screen, otherwise false.</returns>
     public bool HasFallenOff(float screenHeight)
     {
         if (Y - Radius >= screenHeight)
@@ -80,10 +86,32 @@ public class Ball : GameObject
         return false;
     }
 
+    /// <summary>
+    /// Moves the ball to a new position and makes sure it's heading upward.
+    /// Used after losing a life to relaunch the ball above the paddle.
+    /// </summary>
+    /// <param name="startX">X position to reset to (the ball's centre).</param>
+    /// <param name="startY">Y position to reset to (the ball's centre).</param>
+
     public void Reset(float startX, float startY)
     {
         X = startX;
         Y = startY;
         VelocityY = -Math.Abs(VelocityY);
+    }
+
+    /// <summary>
+    /// Checks if the ball is overlapping a brick, using AABB (box) collision.
+    /// The ball is treated as a square hitbox around its circle, and it only counts
+    /// as touching if it overlaps the brick both horizontally and vertically.
+    /// </summary>
+    /// <param name="brick">The brick to check against.</param>
+    /// <returns>True if the ball and brick overlap, otherwise false.</returns>
+    public bool IsTouching(Brick brick)
+    {
+        return X + Radius > brick.X 
+               && X - Radius < brick.X + brick.Width
+               && Y + Radius > brick.Y 
+               && Y - Radius < brick.Y + brick.Height;
     }
 }

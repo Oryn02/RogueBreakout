@@ -97,6 +97,18 @@ public partial class MainPage : ContentPage
 
         _state.GameBall.BounceOffPaddle(_state.GamePaddle);
 
+        foreach (Brick brick in _state.Bricks)
+        {
+            if (_state.GameBall.IsTouching(brick))
+            {
+                _state.GameBall.VelocityY = -_state.GameBall.VelocityY;
+                _state.Score += brick.Points;
+                Debug.WriteLine($"Score: {_state.Score}");
+                _state.Bricks.Remove(brick);
+                break;
+            }
+        }
+
         //DRAW - request a redraw
         GameView.Invalidate();
     }
