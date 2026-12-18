@@ -17,16 +17,16 @@ namespace RogueBreakout
 
         /// <summary>True when every brick has been broken. Worked out from the Bricks list each time it's read.</summary>
         public bool IsLevelComplete => Bricks.Count == 0;
+
         public Ball GameBall { get; } = new Ball(200, 400);
         public Paddle GamePaddle { get; } = new Paddle(0, 0);
         public List<Brick> Bricks { get; } = new List<Brick>();
 
         /// <summary>
-        /// Starts a new game by building the brick grid.
+        /// Creates a fresh game state. Bricks are built in the game loop once the screen size is known.
         /// </summary>
         public GameState()
         {
-            BuildBricks();
         }
 
         /// <summary>
@@ -34,18 +34,20 @@ namespace RogueBreakout
         /// The outer loop goes down the rows, the inner loop goes across the columns,
         /// and each brick's position is worked out from its row and column.
         /// </summary>
-        public void BuildBricks()
+        public void BuildBricks(float screenWidth)
         {
-            float brickWidth = 80;
-            float brickHeight = 25;
+            int rows = 5; // how many rows of bricks
+            int cols = Math.Clamp((int)(screenWidth / 120), 6, 10); // how many bricks per row
             float gap = 10;
             float top = 60;
+            float brickWidth = (screenWidth - (cols + 1) * gap) / cols; // fits the screen
+            float brickHeight = 25;
 
-            for (int row = 0; row < 5; row++)
+            for (int row = 0; row < rows; row++) // was: row < 5
             {
                 float y = top + row * (brickHeight + gap);
 
-                for (int col = 0; col < 8; col++)
+                for (int col = 0; col < cols; col++) // was: col < 8
                 {
                     float x = gap + col * (brickWidth + gap);
                     Bricks.Add(new Brick(x, y, brickWidth, brickHeight));

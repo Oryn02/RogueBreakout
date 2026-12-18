@@ -60,16 +60,17 @@ public partial class MainPage : ContentPage
         {
             return;
         }
+        
+        if (!_paddlePlaced)
+        {
+            _state.GamePaddle.MoveTo((float)GameView.Width / 2, (float)GameView.Width);
+            _state.BuildBricks((float)GameView.Width);
+            _paddlePlaced = true;
+        }
 
         if (_state.IsGameOver || _state.IsLevelComplete)
         {
             return;
-        }
-
-        if (!_paddlePlaced)
-        {
-            _state.GamePaddle.MoveTo((float)GameView.Width / 2, (float)GameView.Width);
-            _paddlePlaced = true;
         }
 
         _state.GamePaddle.Y = (float)GameView.Height - 40;
@@ -89,8 +90,6 @@ public partial class MainPage : ContentPage
             {
                 _state.GameBall.Reset(_state.GamePaddle.X + _state.GamePaddle.Width / 2, _state.GamePaddle.Y - 30);
             }
-            
-            Debug.WriteLine($"Lives: {_state.Lives}");
         }
 
         _state.GameBall.BounceOffWalls((float)GameView.Width);
@@ -103,7 +102,6 @@ public partial class MainPage : ContentPage
             {
                 _state.GameBall.VelocityY = -_state.GameBall.VelocityY;
                 _state.Score += brick.Points;
-                Debug.WriteLine($"Score: {_state.Score}");
                 _state.Bricks.Remove(brick);
                 break;
             }
