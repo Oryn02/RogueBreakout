@@ -45,6 +45,11 @@ public class GameDrawable : IDrawable
         canvas.FillColor = Colors.White;
         canvas.FillCircle(State.GameBall.X, State.GameBall.Y, State.GameBall.Radius);   // Ball: drawn from its centre
         canvas.FillRectangle(State.GamePaddle.X, State.GamePaddle.Y, State.GamePaddle.Width, State.GamePaddle.Height); // Paddle: drawn from its top-left corner
+
+        canvas.FontColor = Colors.White;
+        canvas.FontSize = 20;
+        canvas.DrawString($"Score: {State.Score}", 10, 30, HorizontalAlignment.Left);
+        canvas.DrawString($"Lives: {State.Lives}", 200, 30, HorizontalAlignment.Left);
     }
 
 }
