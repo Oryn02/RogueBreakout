@@ -119,4 +119,30 @@ public class Ball : GameObject
                && Y + Radius > brick.Y 
                && Y - Radius < brick.Y + brick.Height;
     }
+
+    /// <summary>
+    /// Bounces the ball off a brick it's touching, in the right direction.
+    /// Works out how far the ball overlaps the brick from each side. The smallest overlap
+    /// shows which side it came in from: a side hit flips VelocityX, a top/bottom hit flips VelocityY.
+    /// </summary>
+    /// <param name="brick">The brick the ball has hit.</param>
+    public void BounceOffBrick(Brick brick)
+    {
+        float overlapLeft = (X + Radius) - brick.X;                   // ball's right edge past the brick's left
+        float overlapRight = (brick.X + brick.Width) - (X - Radius);   // brick's right past the ball's left edge
+        float overlapTop = (Y + Radius) - brick.Y;                   // ball's bottom past the brick's top
+        float overlapBottom = (brick.Y + brick.Height) - (Y - Radius);  // brick's bottom past the ball's top
+
+        float smallestX = MathF.Min(overlapLeft, overlapRight);    // how far in from the nearest side
+        float smallestY = MathF.Min(overlapTop, overlapBottom);    // how far in from the top or bottom
+
+        if (smallestX < smallestY)
+        {
+            VelocityX = -VelocityX;   // hit a side → bounce left/right
+        }
+        else
+        {
+            VelocityY = -VelocityY;   // hit the top/bottom → bounce up/down
+        }
+    }
 }

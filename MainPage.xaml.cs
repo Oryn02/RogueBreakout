@@ -100,7 +100,7 @@ public partial class MainPage : ContentPage
         {
             if (_state.GameBall.IsTouching(brick))
             {
-                _state.GameBall.VelocityY = -_state.GameBall.VelocityY;
+                _state.GameBall.BounceOffBrick(brick);
                 _state.Score += brick.Points;
                 _state.Bricks.Remove(brick);
                 break;
