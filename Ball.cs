@@ -1,4 +1,5 @@
-﻿namespace RogueBreakout;
+﻿
+namespace RogueBreakout;
 
 /// <summary>
 /// Represents the ball - where it is, how big it is
@@ -6,6 +7,7 @@
 /// </summary>
 public class Ball : GameObject
 {
+    private const float BallSpeed = 450f;   // total ball speed in pixels per second, the same at every angle
     public float Radius { get; set; } = 10;
 
     /// <summary> Horizontal speed in pixels per second.</summary>
@@ -66,7 +68,10 @@ public class Ball : GameObject
             && VelocityY > 0                            // 3. moving down (not already bouncing up)
             && Y - Radius <= paddle.Y + paddle.Height)  // 4. not already below the paddle (missed it)                      
         {
-            VelocityY = -Math.Abs(VelocityY);           // send it back UP
+            float paddleCentre = paddle.X + paddle.Width / 2;
+            float offset = (X - paddleCentre) / (paddle.Width / 2);              // -1 = left edge, 0 = centre, +1 = right edge
+            VelocityX = offset * BallSpeed * 0.75f;                              // sideways part (max 75% so it's never too flat)
+            VelocityY = -MathF.Sqrt(BallSpeed * BallSpeed - VelocityX * VelocityX); // upward part: whatever's left, so total speed stays the same
         }
     }
 
