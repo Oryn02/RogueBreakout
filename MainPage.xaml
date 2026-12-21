@@ -17,8 +17,9 @@
                              IsVisible="False"
                              HorizontalOptions="Center"
                              VerticalOptions="Center"
-                             Margin="0,150,0,0"
+                             Margin="0,250,0,0"
                              Spacing="15">
+            <Button x:Name="NextLevelButton" Text="Next Level" FontSize="24" Clicked="OnNextLevelClicked" />
             <Button Text="Play Again" FontSize="24" Clicked="OnPlayAgainClicked" />
             <Button Text="Menu" FontSize="24" Clicked="OnMenuClicked" />
         </VerticalStackLayout>

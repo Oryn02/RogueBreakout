@@ -37,7 +37,7 @@ namespace RogueBreakout
         /// </summary>
         public void BuildBricks(float screenWidth)
         {
-            int rows = 5; // how many rows of bricks
+            int rows = Level + 2; // how many rows of bricks
             int cols = Math.Clamp((int)(screenWidth / 120), 6, 10); // how many bricks per row
             float gap = 10;
             float top = 60;
@@ -53,7 +53,7 @@ namespace RogueBreakout
                 {
                     float x = gap + col * (brickWidth + gap);           // 1. work out position
                     Brick brick = new Brick(x, y, brickWidth, brickHeight);  // 2. make the brick
-                    brick.BrickColor = rowColours[row];                 // 3. give it its row's colour
+                    brick.BrickColor = rowColours[row % rowColours.Length];                 // 3. give it its row's colour
                     Bricks.Add(brick);
                 }
             }

@@ -7,7 +7,7 @@ namespace RogueBreakout;
 /// </summary>
 public class Ball : GameObject
 {
-    private const float BallSpeed = 450f;   // total ball speed in pixels per second, the same at every angle
+    public float BallSpeed { get; set; } = 450f;   // total ball speed in pixels per second, the same at every angle
     public float Radius { get; set; } = 10;
 
     /// <summary> Horizontal speed in pixels per second.</summary>

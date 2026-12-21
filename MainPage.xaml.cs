@@ -14,7 +14,7 @@ public partial class MainPage : ContentPage
 
     // Tracks whether the paddle has been centred yet.
     // Done once in the game loop, because the screen size is 0 when the page first loads.
-    private bool _paddlePlaced = false;
+    private bool _levelSetUp = false;
 
     /// <summary>
     /// Sets up the drawable and starts the game loop timer.
@@ -72,15 +72,16 @@ public partial class MainPage : ContentPage
             return;
         }
 
-        if (!_paddlePlaced)
+        if (!_levelSetUp)
         {
             _state.GamePaddle.MoveTo((float)GameView.Width / 2, (float)GameView.Width);
             _state.BuildBricks((float)GameView.Width);
-            _paddlePlaced = true;
+            _levelSetUp = true;
         }
 
         if (_state.IsGameOver || _state.IsLevelComplete)
         {
+            NextLevelButton.IsVisible = _state.IsLevelComplete;
             EndButtons.IsVisible = true;
             return;
         }
@@ -150,7 +151,7 @@ public partial class MainPage : ContentPage
     {
         _state = new GameState(); // 1. brand new game: fresh ball, paddle, 3 lives, score 0
         _drawable.State = _state; // 2. tell the drawable to look at the NEW game
-        _paddlePlaced = false; // 3. next tick, place the paddle and build the bricks again
+        _levelSetUp = false; // 3. next tick, place the paddle and build the bricks again
         EndButtons.IsVisible = false; // 4. hide the Play Again / Menu buttons
     }
 
@@ -161,8 +162,6 @@ public partial class MainPage : ContentPage
             _stopwatch.Restart();
             _gameTimer.Start();
             PauseButton.Text = "Pause";
-
-
         }
         else
         {
@@ -171,6 +170,16 @@ public partial class MainPage : ContentPage
             PauseButton.Text = "Resume";
         }
         _state.IsPaused = !_state.IsPaused;
+        GameView.Invalidate();
+    }
+
+    private void OnNextLevelClicked(object sender, EventArgs e)
+    {
+        _state.Level++;
+        _state.GameBall.BallSpeed += 40;  
+        _state.GameBall.Reset((float)GameView.Width / 2, (float)GameView.Height - 70);
+        _levelSetUp = false;
+        EndButtons.IsVisible = false;
     }
 }
 
