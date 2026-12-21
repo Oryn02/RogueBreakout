@@ -34,10 +34,22 @@ public partial class MainPage : ContentPage
         _gameTimer.Interval = TimeSpan.FromMilliseconds(16);
 
         _gameTimer.Tick += OnGameTick;
+    }
 
-        _stopwatch.Start();
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
 
+        _stopwatch.Restart();
         _gameTimer.Start();
+    }
+
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+
+        _stopwatch.Stop();
+        _gameTimer.Stop();
     }
 
     /// <summary>
@@ -60,7 +72,7 @@ public partial class MainPage : ContentPage
         {
             return;
         }
-        
+
         if (!_paddlePlaced)
         {
             _state.GamePaddle.MoveTo((float)GameView.Width / 2, (float)GameView.Width);
@@ -70,6 +82,7 @@ public partial class MainPage : ContentPage
 
         if (_state.IsGameOver || _state.IsLevelComplete)
         {
+            EndButtons.IsVisible = true;
             return;
         }
 
@@ -122,6 +135,19 @@ public partial class MainPage : ContentPage
         float fingerX = e.Touches[0].X;
         _state.GamePaddle.MoveTo(fingerX, (float)GameView.Width);
     }
-        
+
+
+    private async void OnMenuClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("..");
+    }
+
+    private void OnPlayAgainClicked(object sender, EventArgs e)
+    {
+        _state = new GameState(); // 1. brand new game: fresh ball, paddle, 3 lives, score 0
+        _drawable.State = _state; // 2. tell the drawable to look at the NEW game
+        _paddlePlaced = false; // 3. next tick, place the paddle and build the bricks again
+        EndButtons.IsVisible = false; // 4. hide the Play Again / Menu buttons
+    }
 }
 

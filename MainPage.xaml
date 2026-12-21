@@ -3,10 +3,26 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="RogueBreakout.MainPage">
 
-    <!-- The blank canvas the whole game is drawn on -->
-    <GraphicsView x:Name="GameView" 
-                  StartInteraction="OnTouch"
-                  DragInteraction="OnTouch"
-                  MoveHoverInteraction="OnTouch"/>
+    <!-- Grid lets things stack on top of each other, like layers -->
+    <Grid>
+
+        <!-- Layer 1 (bottom): the blank canvas the whole game is drawn on -->
+        <GraphicsView x:Name="GameView"
+                      StartInteraction="OnTouch"
+                      DragInteraction="OnTouch"
+                      MoveHoverInteraction="OnTouch"/>
+
+        <!-- Layer 2 (top): end-of-game buttons, hidden until the game ends -->
+        <VerticalStackLayout x:Name="EndButtons"
+                             IsVisible="False"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"
+                             Margin="0,150,0,0"
+                             Spacing="15">
+            <Button Text="Play Again" FontSize="24" Clicked="OnPlayAgainClicked" />
+            <Button Text="Menu" FontSize="24" Clicked="OnMenuClicked" />
+        </VerticalStackLayout>
+
+    </Grid>
 
 </ContentPage>
