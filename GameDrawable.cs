@@ -61,6 +61,12 @@ public class GameDrawable : IDrawable
             canvas.FontSize = 48;
             canvas.DrawString("LEVEL COMPLETE", dirtyRect.Width / 2, dirtyRect.Height / 2, HorizontalAlignment.Center);
         }
+
+        if (State.IsPaused)
+        {
+            canvas.FontSize = 48;
+            canvas.DrawString("PAUSED", dirtyRect.Width / 2, dirtyRect.Height / 2, HorizontalAlignment.Center);
+        }
     }
 
 }

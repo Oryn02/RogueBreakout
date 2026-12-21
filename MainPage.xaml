@@ -23,6 +23,13 @@
             <Button Text="Menu" FontSize="24" Clicked="OnMenuClicked" />
         </VerticalStackLayout>
 
+        <!-- layer 3: Pause button -->
+        <Button x:Name="PauseButton"
+                Text="Pause"
+                HorizontalOptions="End"
+                VerticalOptions="Start"
+                Margin="10"
+                Clicked="OnPauseClicked"/>
     </Grid>
 
 </ContentPage>

@@ -1,5 +1,4 @@
 ﻿using System.Diagnostics;
-
 namespace RogueBreakout;
 
 /// <summary>
@@ -132,6 +131,11 @@ public partial class MainPage : ContentPage
     /// <param name="e">Touch info, including where the finger/mouse is.</param>
     private void OnTouch(object sender, TouchEventArgs e)
     {
+        if (_state.IsPaused)
+        {
+            return;
+        }
+
         float fingerX = e.Touches[0].X;
         _state.GamePaddle.MoveTo(fingerX, (float)GameView.Width);
     }
@@ -148,6 +152,25 @@ public partial class MainPage : ContentPage
         _drawable.State = _state; // 2. tell the drawable to look at the NEW game
         _paddlePlaced = false; // 3. next tick, place the paddle and build the bricks again
         EndButtons.IsVisible = false; // 4. hide the Play Again / Menu buttons
+    }
+
+    private void OnPauseClicked(object sender, EventArgs e)
+    {
+        if (_state.IsPaused)
+        {
+            _stopwatch.Restart();
+            _gameTimer.Start();
+            PauseButton.Text = "Pause";
+
+
+        }
+        else
+        {
+             _stopwatch.Stop();
+            _gameTimer.Stop();
+            PauseButton.Text = "Resume";
+        }
+        _state.IsPaused = !_state.IsPaused;
     }
 }
 

@@ -14,6 +14,7 @@ namespace RogueBreakout
         public int Score { get; set; } = 0;
         public int Level { get; set; } = 1;
         public bool IsGameOver { get; set; } = false;
+        public bool IsPaused { get; set; } = false;
 
         /// <summary>True when every brick has been broken. Worked out from the Bricks list each time it's read.</summary>
         public bool IsLevelComplete => Bricks.Count == 0;
