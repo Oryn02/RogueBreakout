@@ -7,8 +7,8 @@
     Title="RogueBreakout">
 
     <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        Title="RogueBreakout"
+        ContentTemplate="{DataTemplate local:MenuPage}"
+        Route="MenuPage" />
 
 </Shell>
