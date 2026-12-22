@@ -9,5 +9,6 @@ namespace RogueBreakout
         public int StartingLives { get; set; } = 3;
         public float BallSpeed { get; set; } = 450f;
         public float PaddleWidth { get; set; } = 100f;
+        public string BallImagePath { get; set; } = "";
     }
 }

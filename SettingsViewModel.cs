@@ -38,6 +38,7 @@ namespace RogueBreakout
             }
         }
 
+        public void SetBallImage(string path) => _data.BallImagePath = path;
         public void Save() => SaveService.Save(_data);
     }
 }

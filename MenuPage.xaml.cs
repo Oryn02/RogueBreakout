@@ -17,6 +17,11 @@ public partial class MenuPage : ContentPage
         await Shell.Current.GoToAsync("settings");
     }
 
+    private void OnExitClicked(object sender, EventArgs e)
+    {
+        Application.Current?.Quit();
+    }
+
     protected override void OnAppearing()
     {
         base.OnAppearing();

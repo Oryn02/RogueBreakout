@@ -1,4 +1,6 @@
-﻿namespace RogueBreakout;
+﻿using Microsoft.Maui.Graphics.Platform;
+
+namespace RogueBreakout;
 /// <summary>
 /// Responsible for drawing the game onto the GraphicsView.
 /// Implements IDrawable so MAUI can call our Draw method
@@ -11,7 +13,8 @@ public class GameDrawable : IDrawable
     /// MainPage passes it in, and can swap it for a new one on New Game.
     /// </summary>
     public GameState State { get; set; }
-
+    private Microsoft.Maui.Graphics.IImage? _ballImage;
+    private bool _imageChecked = false;
     /// <summary>
     /// Creates the drawable and gives it the game state to draw from,
     /// so State is never empty when Draw() runs.
@@ -21,6 +24,23 @@ public class GameDrawable : IDrawable
     public GameDrawable(GameState state)
     {
         State = state;
+    }
+
+    private void LoadBallImage()
+    {
+        _imageChecked = true;
+        string path = SaveService.Load().BallImagePath;
+        if (!File.Exists(path)) return;
+
+        try
+        {
+            using Stream stream = File.OpenRead(path);
+            _ballImage = PlatformImage.FromStream(stream);
+        }
+        catch (Exception)
+        {
+            _ballImage = null;
+        }
     }
 
     /// <summary>
@@ -41,32 +61,44 @@ public class GameDrawable : IDrawable
             canvas.FillRectangle(brick.X, brick.Y, brick.Width, brick.Height);
         }
 
+        if (!_imageChecked) LoadBallImage();
+
+        Ball ball = State.GameBall;
+        if (_ballImage != null)
+        {
+            PathF circle = new PathF();
+            circle.AppendCircle(ball.X, ball.Y, ball.Radius);
+
+            canvas.SaveState();
+            canvas.ClipPath(circle);
+            canvas.DrawImage(_ballImage, ball.X - ball.Radius, ball.Y - ball.Radius, ball.Radius * 2, ball.Radius * 2);
+            canvas.RestoreState();
+        }
+        else
+        {
+            canvas.FillColor = Colors.White;
+            canvas.FillCircle(ball.X, ball.Y, ball.Radius);
+        }
+
         canvas.FillColor = Colors.White;
-        canvas.FillCircle(State.GameBall.X, State.GameBall.Y, State.GameBall.Radius);   // Ball: drawn from its centre
-        canvas.FillRectangle(State.GamePaddle.X, State.GamePaddle.Y, State.GamePaddle.Width, State.GamePaddle.Height); // Paddle: drawn from its top-left corner
+        canvas.FillRectangle(State.GamePaddle.X, State.GamePaddle.Y, State.GamePaddle.Width, State.GamePaddle.Height);
 
         canvas.FontColor = Colors.White;
         canvas.FontSize = 20;
         canvas.DrawString($"Score: {State.Score}", 10, 30, HorizontalAlignment.Left);
         canvas.DrawString($"Lives: {State.Lives}", 200, 30, HorizontalAlignment.Left);
 
-        if (State.IsGameOver)
-        {
-            canvas.FontSize = 48;
-            canvas.DrawString("GAME OVER", dirtyRect.Width / 2, dirtyRect.Height / 2, HorizontalAlignment.Center);
-        }
+        if (State.IsGameOver) DrawMessage(canvas, dirtyRect, "GAME OVER");
+        else if (State.IsLevelComplete) DrawMessage(canvas, dirtyRect, "LEVEL COMPLETE");
+        else if (State.IsPaused) DrawMessage(canvas, dirtyRect, "PAUSED");
+    }
 
-        if (State.IsLevelComplete)
-        {
-            canvas.FontSize = 48;
-            canvas.DrawString("LEVEL COMPLETE", dirtyRect.Width / 2, dirtyRect.Height / 2, HorizontalAlignment.Center);
-        }
-
-        if (State.IsPaused)
-        {
-            canvas.FontSize = 48;
-            canvas.DrawString("PAUSED", dirtyRect.Width / 2, dirtyRect.Height / 2, HorizontalAlignment.Center);
-        }
+    private void DrawMessage(ICanvas canvas, RectF area, string text)
+    {
+        canvas.FontColor = Colors.White;
+        canvas.FontSize = MathF.Min(48, area.Width / 10);
+        canvas.DrawString(text, 0, area.Height / 2 - 60, area.Width, 60,
+            HorizontalAlignment.Center, VerticalAlignment.Center);
     }
 
 }
