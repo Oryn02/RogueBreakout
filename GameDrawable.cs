@@ -102,6 +102,15 @@ public class GameDrawable : IDrawable
         canvas.FontSize = 20;
         canvas.DrawString($"Lives: {State.Lives}", 200, 30, HorizontalAlignment.Left);
 
+        // Show the combo once it's 2 or more. It gets bigger as the combo grows
+        if (State.Combo > 1)
+        {
+            canvas.FontColor = Colors.Gold;
+            canvas.FontSize = 20 + MathF.Min(20, State.Combo * 2);
+            canvas.DrawString($"COMBO x{State.Combo}", 0, dirtyRect.Height - 130, dirtyRect.Width, 50,
+                HorizontalAlignment.Center, VerticalAlignment.Center);
+        }
+
         if (State.IsGameOver) DrawMessage(canvas, dirtyRect, "GAME OVER");
         else if (State.IsLevelComplete) DrawMessage(canvas, dirtyRect, "LEVEL COMPLETE");
         else if (State.IsPaused) DrawMessage(canvas, dirtyRect, "PAUSED");

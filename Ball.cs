@@ -66,7 +66,8 @@ public class Ball : GameObject
     /// Forces the direction upward rather than flipping it, so the ball can't get stuck inside the paddle.
     /// </summary>
     /// <param name="paddle">The paddle to check the ball against.</param>
-    public void BounceOffPaddle(Paddle paddle)
+    /// <returns>True if the ball hit the paddle, otherwise false.</returns>
+    public bool BounceOffPaddle(Paddle paddle)
     {
         if (Y + Radius >= paddle.Y                      // 1. the ball's bottom reached the paddle's top
             && X >= paddle.X                            // 2a. past the paddle's left end
@@ -78,7 +79,9 @@ public class Ball : GameObject
             float offset = (X - paddleCentre) / (paddle.Width / 2);              // -1 = left edge, 0 = centre, +1 = right edge
             VelocityX = offset * BallSpeed * 0.75f;                              // sideways part (max 75% so it's never too flat)
             VelocityY = -MathF.Sqrt(BallSpeed * BallSpeed - VelocityX * VelocityX); // upward part: whatever's left, so total speed stays the same
+            return true;
         }
+        return false;
     }
 
     /// <summary>

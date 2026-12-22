@@ -12,6 +12,12 @@
         /// <summary>The player's real score.</summary>
         public int Score { get; set; } = 0;
 
+        /// <summary>The score when this level started, used to work out how much was scored on this level alone.</summary>
+        public int LevelStartScore { get; set; } = 0;
+
+        /// <summary>Bricks broken in a row without the ball touching the paddle.</summary>
+        public int Combo { get; set; } = 0;
+
         /// <summary>The score shown on screen. It chases the real score, so it looks like it's counting up.</summary>
         public float DisplayedScore { get; private set; } = 0;
 

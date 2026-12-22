@@ -122,6 +122,7 @@ public partial class MainPage : ContentPage
         if (_state.GameBall.HasFallenOff((float)GameView.Height))
         {
             _state.Lives--;
+            _state.Combo = 0;
             if (_state.Lives <= 0)
             {
                 _state.IsGameOver = true;
@@ -135,7 +136,11 @@ public partial class MainPage : ContentPage
 
         // COLLISIONS
         _state.GameBall.BounceOffWalls((float)GameView.Width);
-        _state.GameBall.BounceOffPaddle(_state.GamePaddle);
+
+        if (_state.GameBall.BounceOffPaddle(_state.GamePaddle))
+        {
+            _state.Combo = 0;
+        }
 
         foreach (Brick brick in _state.Bricks)
         {
@@ -146,7 +151,8 @@ public partial class MainPage : ContentPage
 
                 if (brick.HitsLeft <= 0)
                 {
-                    _state.Score += brick.Points;
+                    _state.Combo++;
+                    _state.Score += brick.Points * _state.Combo;
                     _state.Bricks.Remove(brick);
                 }
 
@@ -201,6 +207,8 @@ public partial class MainPage : ContentPage
     private void OnNextLevelClicked(object sender, EventArgs e)
     {
         _state.Level++;
+        _state.Combo = 0;
+        _state.LevelStartScore = _state.Score;
         _state.GameBall.BallSpeed += SpeedPerLevel;
         _state.GameBall.Reset((float)GameView.Width / 2, (float)GameView.Height - PaddleGap - 30);
         _levelSetUp = false;
@@ -248,6 +256,15 @@ public partial class MainPage : ContentPage
 
         if (_state.Level > data.HighestLevel)
             data.HighestLevel = _state.Level;
+
+        if (_state.IsLevelComplete)
+        {
+            int levelScore = _state.Score - _state.LevelStartScore;
+            int oldBest = data.BestLevelScores.GetValueOrDefault(_state.Level);
+
+            if (levelScore > oldBest)
+                data.BestLevelScores[_state.Level] = levelScore;
+        }
 
         SaveService.Save(data);
     }

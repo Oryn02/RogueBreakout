@@ -11,6 +11,9 @@
         /// <summary>The highest level ever reached.</summary>
         public int HighestLevel { get; set; } = 1;
 
+        /// <summary>The best score on each level. The key is the level number, the value is the score.</summary>
+        public Dictionary<int, int> BestLevelScores { get; set; } = new Dictionary<int, int>();
+
         /// <summary>How many lives a new game starts with.</summary>
         public int StartingLives { get; set; } = 3;
 
