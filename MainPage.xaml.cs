@@ -81,6 +81,7 @@ public partial class MainPage : ContentPage
 
         if (_state.IsGameOver || _state.IsLevelComplete)
         {
+            if (!EndButtons.IsVisible) SaveProgress();
             NextLevelButton.IsVisible = _state.IsLevelComplete;
             EndButtons.IsVisible = true;
             return;
@@ -180,6 +181,19 @@ public partial class MainPage : ContentPage
         _state.GameBall.Reset((float)GameView.Width / 2, (float)GameView.Height - 70);
         _levelSetUp = false;
         EndButtons.IsVisible = false;
+    }
+
+    private void SaveProgress()
+    {
+        SaveData data = SaveService.Load();
+
+        if (_state.Score > data.HighScore)
+            data.HighScore = _state.Score;
+
+        if (_state.Level > data.HighestLevel)
+            data.HighestLevel = _state.Level;
+
+        SaveService.Save(data);
     }
 }
 

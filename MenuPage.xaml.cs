@@ -11,4 +11,11 @@ public partial class MenuPage : ContentPage
     {
         await Shell.Current.GoToAsync("game");
     }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        SaveData data = SaveService.Load();
+        HighScoreLabel.Text = $"High Score: {data.HighScore}";
+    }
 }

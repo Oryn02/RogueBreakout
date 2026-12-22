@@ -4,8 +4,11 @@
              x:Class="RogueBreakout.MenuPage"
              Title="RogueBreakout">
 
+    
+
     <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="20">
         <Label Text="RogueBreakout" FontSize="48" HorizontalOptions="Center"/>
+        <Label x:Name="HighScoreLabel" FontSize="20" HorizontalOptions="Center" />
         <Button Text="Play" FontSize="24" Clicked="OnPlayClicked"/>
             <Button Text="Settings" FontSize="24"/>
         <Button Text="Exit" FontSize="24"
