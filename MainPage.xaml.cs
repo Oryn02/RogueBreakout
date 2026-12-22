@@ -79,11 +79,15 @@ public partial class MainPage : ContentPage
             _levelSetUp = true;
         }
 
+        _state.UpdateDisplayedScore(dt);
+
         if (_state.IsGameOver || _state.IsLevelComplete)
         {
             if (!EndButtons.IsVisible) SaveProgress();
+
             NextLevelButton.IsVisible = _state.IsLevelComplete;
             EndButtons.IsVisible = true;
+            GameView.Invalidate();
             return;
         }
 

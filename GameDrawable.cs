@@ -51,6 +51,8 @@ public class GameDrawable : IDrawable
     /// <param name="dirtyRect">The area being redrawn (the whole view).</param>
     public void Draw(ICanvas canvas, RectF dirtyRect)
     {
+        if (dirtyRect.Width <= 0 || dirtyRect.Height <= 0) return;
+
         canvas.FillColor = Colors.Black;
         canvas.FillRectangle(dirtyRect);
 
@@ -84,8 +86,11 @@ public class GameDrawable : IDrawable
         canvas.FillRectangle(State.GamePaddle.X, State.GamePaddle.Y, State.GamePaddle.Width, State.GamePaddle.Height);
 
         canvas.FontColor = Colors.White;
+        float scoreGap = State.Score - State.DisplayedScore;
+        canvas.FontSize = 20 + MathF.Min(10, scoreGap);
+        canvas.DrawString($"Score: {(int)State.DisplayedScore}", 10, 30, HorizontalAlignment.Left);
+
         canvas.FontSize = 20;
-        canvas.DrawString($"Score: {State.Score}", 10, 30, HorizontalAlignment.Left);
         canvas.DrawString($"Lives: {State.Lives}", 200, 30, HorizontalAlignment.Left);
 
         if (State.IsGameOver) DrawMessage(canvas, dirtyRect, "GAME OVER");

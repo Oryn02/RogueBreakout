@@ -12,6 +12,7 @@ namespace RogueBreakout
     {
         public int Lives { get; set; } = 3;
         public int Score { get; set; } = 0;
+        public float DisplayedScore { get; private set; } = 0;
         public int Level { get; set; } = 1;
         public bool IsGameOver { get; set; } = false;
         public bool IsPaused { get; set; } = false;
@@ -68,6 +69,13 @@ namespace RogueBreakout
                     Bricks.Add(brick);
                 }
             }
+        }
+        public void UpdateDisplayedScore(float dt)
+        {
+            DisplayedScore += (Score - DisplayedScore) * MathF.Min(1, 6 * dt);
+
+            if (Score - DisplayedScore < 0.5f)
+                DisplayedScore = Score;
         }
     }
 }

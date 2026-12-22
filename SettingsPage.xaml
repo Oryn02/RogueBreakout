@@ -16,6 +16,7 @@
         <Slider Maximum="200" Minimum="60" Value="{Binding PaddleWidth}" />
 
         <Button Text="Choose ball image" FontSize="20" Clicked="OnChooseImageClicked" />
+        <Button Text="Reset ball" FontSize="20" Clicked="OnResetBallClicked" />
 
     </VerticalStackLayout>
 

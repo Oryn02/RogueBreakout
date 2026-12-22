@@ -41,4 +41,10 @@ public partial class SettingsPage : ContentPage
             await DisplayAlertAsync("Sorry", "That image couldn't be used.", "OK");
         }
     }
+
+    private async void OnResetBallClicked(object sender, EventArgs e)
+    {
+        _viewModel.SetBallImage("");
+        await DisplayAlertAsync("Done", "Ball is back to normal.", "OK");
+    }
 }
