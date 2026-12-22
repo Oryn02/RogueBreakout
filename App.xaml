@@ -9,6 +9,24 @@
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <!-- Shared look for every page -->
+            <Color x:Key="GameBackground">#0D0D1A</Color>
+
+            <Style x:Key="GameButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#1F1F3A" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="BorderColor" Value="Gold" />
+                <Setter Property="BorderWidth" Value="2" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="FontSize" Value="22" />
+                <Setter Property="WidthRequest" Value="240" />
+            </Style>
+
+            <Style x:Key="GameLabel" TargetType="Label">
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontSize" Value="20" />
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

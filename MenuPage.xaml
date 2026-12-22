@@ -2,17 +2,32 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="RogueBreakout.MenuPage"
-             Title="RogueBreakout">
+             Title="RogueBreakout"
+             BackgroundColor="{StaticResource GameBackground}">
 
-    
+    <ScrollView>
+        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="20" Padding="20">
 
-    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="20">
-        <Label Text="RogueBreakout" FontSize="48" HorizontalOptions="Center"/>
-        <Label x:Name="HighScoreLabel" FontSize="20" HorizontalOptions="Center" />
-        <Button Text="Play" FontSize="24" Clicked="OnPlayClicked"/>
-            <Button Text="Settings" FontSize="24" Clicked="OnSettingsClicked"/>
-        <Button Text="Exit" FontSize="24" Clicked="OnExitClicked"
-                IsVisible="{OnPlatform Default=False, WinUI=True}" />
-    </VerticalStackLayout>
+            <!-- Row of bricks as a logo -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="6">
+                <BoxView Color="Red" WidthRequest="50" HeightRequest="16" />
+                <BoxView Color="Orange" WidthRequest="50" HeightRequest="16" />
+                <BoxView Color="Yellow" WidthRequest="50" HeightRequest="16" />
+                <BoxView Color="LimeGreen" WidthRequest="50" HeightRequest="16" />
+                <BoxView Color="DodgerBlue" WidthRequest="50" HeightRequest="16" />
+            </HorizontalStackLayout>
+
+            <Label Text="RogueBreakout" FontSize="42" FontAttributes="Bold"
+                   TextColor="Gold" HorizontalOptions="Center" />
+            <Label x:Name="HighScoreLabel" Style="{StaticResource GameLabel}" HorizontalOptions="Center" />
+
+            <Button Text="Play" Style="{StaticResource GameButton}" Clicked="OnPlayClicked" />
+            <Button Text="Levels" Style="{StaticResource GameButton}" Clicked="OnLevelsClicked" />
+            <Button Text="Settings" Style="{StaticResource GameButton}" Clicked="OnSettingsClicked" />
+            <Button Text="Exit" Style="{StaticResource GameButton}" Clicked="OnExitClicked"
+                    IsVisible="{OnPlatform Default=False, WinUI=True}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
 
 </ContentPage>

@@ -14,6 +14,7 @@
             InitializeComponent();
             Routing.RegisterRoute("game", typeof(MainPage));
             Routing.RegisterRoute("settings", typeof(SettingsPage));
+            Routing.RegisterRoute("levels", typeof(LevelsPage));
         }
     }
 }

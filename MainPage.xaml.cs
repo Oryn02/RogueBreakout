@@ -5,6 +5,7 @@ namespace RogueBreakout;
 /// The main game page. Hosts the GraphicsView, runs the game loop
 /// and handles player input (touch on Android, mouse on Windows).
 /// </summary>
+[QueryProperty(nameof(StartLevel), "level")]
 public partial class MainPage : ContentPage
 {
     // Longest time one tick can count for, so the ball can't jump through things after a lag spike
@@ -24,6 +25,21 @@ public partial class MainPage : ContentPage
     // Tracks whether the current level has been set up (paddle centred, bricks built).
     // Done in the game loop, because the screen size is 0 when the page first loads.
     private bool _levelSetUp = false;
+
+    private int _startLevel = 1;
+
+    /// <summary>
+    /// The level to start on. Set by the level select page, or stays at 1 from the Play button.
+    /// </summary>
+    public int StartLevel
+    {
+        get => _startLevel;
+        set
+        {
+            _startLevel = value;
+            StartNewGame();
+        }
+    }
 
     /// <summary>
     /// Sets up the drawable and the game loop timer.
@@ -191,14 +207,22 @@ public partial class MainPage : ContentPage
     }
 
     /// <summary>
-    /// Starts a brand new game from level 1.
+    /// Starts a fresh game on the chosen level, with the ball speed that level should have.
     /// </summary>
+    private void StartNewGame()
+    {
+        _state = new GameState();
+        _state.Level = _startLevel;
+        _state.GameBall.BallSpeed += SpeedPerLevel * (_startLevel - 1);
+        _drawable.State = _state;     // tell the drawable to look at the NEW game
+        _levelSetUp = false;          // next tick, place the paddle and build the bricks
+        EndButtons.IsVisible = false;
+    }
+
+    /// <summary>Starts again on the same level.</summary>
     private void OnPlayAgainClicked(object sender, EventArgs e)
     {
-        _state = new GameState();     // 1. brand new game, using the saved settings
-        _drawable.State = _state;     // 2. tell the drawable to look at the NEW game
-        _levelSetUp = false;          // 3. next tick, place the paddle and build the bricks again
-        EndButtons.IsVisible = false; // 4. hide the end screen buttons
+        StartNewGame();
     }
 
     /// <summary>
@@ -244,7 +268,7 @@ public partial class MainPage : ContentPage
     }
 
     /// <summary>
-    /// Saves the high score and highest level, but only if they've been beaten.
+    /// Saves the high score, unlocked levels and best score for this level, but only if they've been beaten.
     /// Loads the old save first, so a bad run can't overwrite a better one.
     /// </summary>
     private void SaveProgress()
@@ -254,9 +278,13 @@ public partial class MainPage : ContentPage
         if (_state.Score > data.HighScore)
             data.HighScore = _state.Score;
 
-        if (_state.Level > data.HighestLevel)
-            data.HighestLevel = _state.Level;
+        // Clearing a level unlocks the next one
+        int unlocked = _state.IsLevelComplete ? _state.Level + 1 : _state.Level;
 
+        if (unlocked > data.HighestLevel)
+            data.HighestLevel = unlocked;
+
+        // Only finished levels get a best score
         if (_state.IsLevelComplete)
         {
             int levelScore = _state.Score - _state.LevelStartScore;

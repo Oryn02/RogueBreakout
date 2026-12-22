@@ -28,6 +28,12 @@ public partial class MenuPage : ContentPage
         await Shell.Current.GoToAsync("game");
     }
 
+    /// <summary>Opens the level select page.</summary>
+    private async void OnLevelsClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("levels");
+    }
+
     /// <summary>Opens the settings page.</summary>
     private async void OnSettingsClicked(object sender, EventArgs e)
     {

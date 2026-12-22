@@ -17,6 +17,8 @@ A Breakout game with random tough bricks, built with .NET MAUI (.NET 10) for Win
 - High score and settings saved between games
 - Settings: starting lives, ball speed and paddle width
 - Choose your own picture for the ball
+- Combos: every brick you break without touching the paddle is worth more
+- Level select with your best score on each level
 
 ## How to run
 1. Open the solution in Visual Studio with the .NET MAUI workload installed

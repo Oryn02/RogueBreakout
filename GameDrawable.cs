@@ -61,7 +61,7 @@ public class GameDrawable : IDrawable
     {
         if (dirtyRect.Width <= 0 || dirtyRect.Height <= 0) return;
 
-        canvas.FillColor = Colors.Black;
+        canvas.FillColor = Color.FromArgb("#0D0D1A");
         canvas.FillRectangle(dirtyRect);
 
         foreach (Brick brick in State.Bricks)

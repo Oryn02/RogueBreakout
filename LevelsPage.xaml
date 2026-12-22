@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:RogueBreakout"
+             x:Class="RogueBreakout.LevelsPage"
+             Title="Levels"
+             BackgroundColor="{StaticResource GameBackground}">
+
+    <Grid RowDefinitions="Auto,*" Padding="20" RowSpacing="20">
+
+        <Label Text="Choose a level" FontSize="36" FontAttributes="Bold"
+               TextColor="Gold" HorizontalOptions="Center" />
+
+        <!-- Makes one button for each unlocked level -->
+        <CollectionView x:Name="LevelList" Grid.Row="1">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:LevelInfo">
+                    <Grid Padding="0,6">
+                        <Button Text="{Binding Title}" Style="{StaticResource GameButton}"
+                                WidthRequest="300" Clicked="OnLevelClicked" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

@@ -2,22 +2,31 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="RogueBreakout.SettingsPage"
-             Title="Settings">
+             Title="Settings"
+             BackgroundColor="{StaticResource GameBackground}">
 
-    <VerticalStackLayout Padding="40" Spacing="15" VerticalOptions="Center">
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="15" VerticalOptions="Center" MaximumWidthRequest="500">
 
-        <Label Text="{Binding StartingLives, StringFormat='Starting lives: {0:F0}'}" FontSize="20" />
-        <Slider Maximum="5" Minimum="1" Value="{Binding StartingLives}" />
+            <Label Text="Settings" FontSize="36" FontAttributes="Bold"
+                   TextColor="Gold" HorizontalOptions="Center" />
 
-        <Label Text="{Binding BallSpeed, StringFormat='Ball speed: {0:F0}'}" FontSize="20" />
-        <Slider Maximum="800" Minimum="300" Value="{Binding BallSpeed}" />
+            <Label Text="{Binding StartingLives, StringFormat='Starting lives: {0:F0}'}" Style="{StaticResource GameLabel}" />
+            <Slider Maximum="5" Minimum="1" Value="{Binding StartingLives}"
+                    MinimumTrackColor="Red" ThumbColor="Gold" />
 
-        <Label Text="{Binding PaddleWidth, StringFormat='Paddle width: {0:F0}'}" FontSize="20" />
-        <Slider Maximum="200" Minimum="60" Value="{Binding PaddleWidth}" />
+            <Label Text="{Binding BallSpeed, StringFormat='Ball speed: {0:F0}'}" Style="{StaticResource GameLabel}" />
+            <Slider Maximum="800" Minimum="300" Value="{Binding BallSpeed}"
+                    MinimumTrackColor="Orange" ThumbColor="Gold" />
 
-        <Button Text="Choose ball image" FontSize="20" Clicked="OnChooseImageClicked" />
-        <Button Text="Reset ball" FontSize="20" Clicked="OnResetBallClicked" />
+            <Label Text="{Binding PaddleWidth, StringFormat='Paddle width: {0:F0}'}" Style="{StaticResource GameLabel}" />
+            <Slider Maximum="200" Minimum="60" Value="{Binding PaddleWidth}"
+                    MinimumTrackColor="DodgerBlue" ThumbColor="Gold" />
 
-    </VerticalStackLayout>
+            <Button Text="Choose ball image" Style="{StaticResource GameButton}" Clicked="OnChooseImageClicked" />
+            <Button Text="Reset ball" Style="{StaticResource GameButton}" Clicked="OnResetBallClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
 
 </ContentPage>

@@ -1,7 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="RogueBreakout.MainPage">
+             x:Class="RogueBreakout.MainPage"
+             Title="RogueBreakout"
+             BackgroundColor="{StaticResource GameBackground}">
 
     <!-- Grid lets things stack on top of each other, like layers -->
     <Grid>
@@ -12,21 +14,29 @@
                       DragInteraction="OnTouch"
                       MoveHoverInteraction="OnTouch"/>
 
-        <!-- Layer 2 (top): end-of-game buttons, hidden until the game ends -->
+        <!-- Layer 2: end-of-game buttons, hidden until the game ends -->
         <VerticalStackLayout x:Name="EndButtons"
                              IsVisible="False"
                              HorizontalOptions="Center"
                              VerticalOptions="Center"
                              Margin="0,250,0,0"
                              Spacing="15">
-            <Button x:Name="NextLevelButton" Text="Next Level" FontSize="24" Clicked="OnNextLevelClicked" />
-            <Button Text="Play Again" FontSize="24" Clicked="OnPlayAgainClicked" />
-            <Button Text="Menu" FontSize="24" Clicked="OnMenuClicked" />
+            <Button x:Name="NextLevelButton" Text="Next Level"
+                    Style="{StaticResource GameButton}" Clicked="OnNextLevelClicked" />
+            <Button Text="Play Again"
+                    Style="{StaticResource GameButton}" Clicked="OnPlayAgainClicked" />
+            <Button Text="Menu"
+                    Style="{StaticResource GameButton}" Clicked="OnMenuClicked" />
         </VerticalStackLayout>
 
-        <!-- layer 3: Pause button -->
+        <!-- Layer 3 (top): Pause button. Same style, but smaller -->
         <Button x:Name="PauseButton"
                 Text="Pause"
+                Style="{StaticResource GameButton}"
+                FontSize="16"
+                WidthRequest="100"
+                HeightRequest="40"
+                Padding="0"
                 HorizontalOptions="End"
                 VerticalOptions="Start"
                 Margin="10"
