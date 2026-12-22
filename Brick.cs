@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace RogueBreakout
+﻿namespace RogueBreakout
 {
     /// <summary>
     /// A single breakable brick. Inherits its position and size from RectangleObject.
@@ -15,7 +11,13 @@ namespace RogueBreakout
         /// <summary>Score the player gets for breaking this brick.</summary>
         public int Points { get; set; } = 10;
 
-        public Color BrickColor = Colors.Orange;
+        /// <summary>The brick's row colour.</summary>
+        public Color BrickColor { get; set; } = Colors.Orange;
+
+        /// <summary>
+        /// The colour to draw. Silver while the brick needs more than one hit,
+        /// then its row colour when it's on its last hit.
+        /// </summary>
         public Color DisplayColor => HitsLeft > 1 ? Colors.Silver : BrickColor;
 
         /// <summary>

@@ -7,42 +7,58 @@ namespace RogueBreakout;
 /// </summary>
 public partial class MainPage : ContentPage
 {
+    // Longest time one tick can count for, so the ball can't jump through things after a lag spike
+    private const float MaxDt = 0.05f;
+
+    // How far the paddle sits above the bottom of the screen
+    private const float PaddleGap = 40f;
+
+    // How much faster the ball gets each level
+    private const float SpeedPerLevel = 40f;
+
     private readonly GameDrawable _drawable;
     private readonly IDispatcherTimer _gameTimer;
     private readonly Stopwatch _stopwatch = new Stopwatch();
     private GameState _state = new GameState();
 
-    // Tracks whether the paddle has been centred yet.
-    // Done once in the game loop, because the screen size is 0 when the page first loads.
+    // Tracks whether the current level has been set up (paddle centred, bricks built).
+    // Done in the game loop, because the screen size is 0 when the page first loads.
     private bool _levelSetUp = false;
 
     /// <summary>
-    /// Sets up the drawable and starts the game loop timer.
+    /// Sets up the drawable and the game loop timer.
     /// </summary>
     public MainPage()
     {
         InitializeComponent();
 
         _drawable = new GameDrawable(_state);
-
         GameView.Drawable = _drawable;
 
         _gameTimer = Dispatcher.CreateTimer();
 
-        // 16ms between ticks = 60 frames per second (1000ms / 60)
+        // 16ms between ticks = about 60 frames per second (1000ms / 60)
         _gameTimer.Interval = TimeSpan.FromMilliseconds(16);
-
         _gameTimer.Tick += OnGameTick;
     }
 
+    /// <summary>
+    /// Starts the game loop when the page is shown, unless the game was left paused.
+    /// </summary>
     protected override void OnAppearing()
     {
         base.OnAppearing();
 
-        _stopwatch.Restart();
-        _gameTimer.Start();
+        if (!_state.IsPaused)
+        {
+            _stopwatch.Restart();
+            _gameTimer.Start();
+        }
     }
 
+    /// <summary>
+    /// Stops the game loop when the player leaves the page, so it doesn't keep running in the background.
+    /// </summary>
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
@@ -52,26 +68,30 @@ public partial class MainPage : ContentPage
     }
 
     /// <summary>
-    /// Runs once per frame.
-    /// Measures dt then resets stopwatch timer (dt is capped at 0.05 seconds).
-    /// Guard for if GameView has no size yet, if so, we skip the loop and retry.
-    /// Updates the game state - Paddle, ball position and if in boundaries or collisions detected, then requests a redraw.
+    /// The game loop, runs about 60 times a second.
+    /// Works out dt, sets up the level if needed, checks if the game has ended,
+    /// moves everything, checks for collisions, then asks for a redraw.
     /// </summary>
+    /// <param name="sender">The timer (not used).</param>
+    /// <param name="e">Event info (not used).</param>
     private void OnGameTick(object? sender, EventArgs e)
     {
+        // TIME - seconds since the last tick
         float dt = (float)_stopwatch.Elapsed.TotalSeconds;
         _stopwatch.Restart();
 
-        if (dt >= 0.05f)
+        if (dt >= MaxDt)
         {
-            dt = 0.05f;
+            dt = MaxDt;
         }
 
+        // The view has no size yet, so skip this tick and try again on the next one
         if (GameView.Width <= 0 || GameView.Height <= 0)
         {
             return;
         }
 
+        // SET UP - runs once per level
         if (!_levelSetUp)
         {
             _state.GamePaddle.MoveTo((float)GameView.Width / 2, (float)GameView.Width);
@@ -81,22 +101,24 @@ public partial class MainPage : ContentPage
 
         _state.UpdateDisplayedScore(dt);
 
+        // END SCREEN - must come after set up, because no bricks counts as level complete
         if (_state.IsGameOver || _state.IsLevelComplete)
         {
+            // The buttons are only hidden the first time through, so this saves once
             if (!EndButtons.IsVisible) SaveProgress();
 
             NextLevelButton.IsVisible = _state.IsLevelComplete;
             EndButtons.IsVisible = true;
-            GameView.Invalidate();
+            GameView.Invalidate(); // keep drawing so the score finishes counting up
             return;
         }
 
-        _state.GamePaddle.Y = (float)GameView.Height - 40;
-
+        // MOVE
+        _state.GamePaddle.Y = (float)GameView.Height - PaddleGap;
         _state.GamePaddle.KeepInBounds((float)GameView.Width);
-
         _state.GameBall.Move(dt);
 
+        // LOSE A LIFE
         if (_state.GameBall.HasFallenOff((float)GameView.Height))
         {
             _state.Lives--;
@@ -106,12 +128,13 @@ public partial class MainPage : ContentPage
             }
             else
             {
+                // Relaunch the ball from just above the paddle
                 _state.GameBall.Reset(_state.GamePaddle.X + _state.GamePaddle.Width / 2, _state.GamePaddle.Y - 30);
             }
         }
 
+        // COLLISIONS
         _state.GameBall.BounceOffWalls((float)GameView.Width);
-
         _state.GameBall.BounceOffPaddle(_state.GamePaddle);
 
         foreach (Brick brick in _state.Bricks)
@@ -127,11 +150,12 @@ public partial class MainPage : ContentPage
                     _state.Bricks.Remove(brick);
                 }
 
+                // One brick per tick. Also needed because a list can't be changed while looping through it
                 break;
             }
         }
 
-        //DRAW - request a redraw
+        // DRAW - request a redraw
         GameView.Invalidate();
     }
 
@@ -152,47 +176,69 @@ public partial class MainPage : ContentPage
         _state.GamePaddle.MoveTo(fingerX, (float)GameView.Width);
     }
 
-
+    /// <summary>
+    /// Goes back to the menu. ".." means back one page.
+    /// </summary>
     private async void OnMenuClicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("..");
     }
 
+    /// <summary>
+    /// Starts a brand new game from level 1.
+    /// </summary>
     private void OnPlayAgainClicked(object sender, EventArgs e)
     {
-        _state = new GameState(); // 1. brand new game: fresh ball, paddle, 3 lives, score 0
-        _drawable.State = _state; // 2. tell the drawable to look at the NEW game
-        _levelSetUp = false; // 3. next tick, place the paddle and build the bricks again
-        EndButtons.IsVisible = false; // 4. hide the Play Again / Menu buttons
+        _state = new GameState();     // 1. brand new game, using the saved settings
+        _drawable.State = _state;     // 2. tell the drawable to look at the NEW game
+        _levelSetUp = false;          // 3. next tick, place the paddle and build the bricks again
+        EndButtons.IsVisible = false; // 4. hide the end screen buttons
     }
 
+    /// <summary>
+    /// Moves on to the next level. Keeps the same GameState, so the score and lives carry over.
+    /// </summary>
+    private void OnNextLevelClicked(object sender, EventArgs e)
+    {
+        _state.Level++;
+        _state.GameBall.BallSpeed += SpeedPerLevel;
+        _state.GameBall.Reset((float)GameView.Width / 2, (float)GameView.Height - PaddleGap - 30);
+        _levelSetUp = false;
+        EndButtons.IsVisible = false;
+    }
+
+    /// <summary>
+    /// Pauses the game, or carries on if it's already paused.
+    /// </summary>
     private void OnPauseClicked(object sender, EventArgs e)
     {
+        // Nothing to pause on the end screen
+        if (_state.IsGameOver || _state.IsLevelComplete)
+        {
+            return;
+        }
+
         if (_state.IsPaused)
         {
-            _stopwatch.Restart();
+            _stopwatch.Restart(); // so the time spent paused isn't counted
             _gameTimer.Start();
             PauseButton.Text = "Pause";
         }
         else
         {
-             _stopwatch.Stop();
+            _stopwatch.Stop();
             _gameTimer.Stop();
             PauseButton.Text = "Resume";
         }
+
         _state.IsPaused = !_state.IsPaused;
-        GameView.Invalidate();
+        GameView.Invalidate(); // the timer has stopped, so redraw once to show PAUSED
     }
 
-    private void OnNextLevelClicked(object sender, EventArgs e)
-    {
-        _state.Level++;
-        _state.GameBall.BallSpeed += 40;  
-        _state.GameBall.Reset((float)GameView.Width / 2, (float)GameView.Height - 70);
-        _levelSetUp = false;
-        EndButtons.IsVisible = false;
-    }
-
+    /// <summary>
+    /// Saves the high score and highest level, but only if they've been beaten.
+    /// Loads the old save first, so a bad run can't overwrite a better one.
+    /// </summary>
     private void SaveProgress()
     {
         SaveData data = SaveService.Load();
@@ -206,4 +252,3 @@ public partial class MainPage : ContentPage
         SaveService.Save(data);
     }
 }
-

@@ -1,5 +1,4 @@
-﻿
-namespace RogueBreakout;
+﻿namespace RogueBreakout;
 
 /// <summary>
 /// Represents the ball - where it is, how big it is
@@ -7,7 +6,12 @@ namespace RogueBreakout;
 /// </summary>
 public class Ball : GameObject
 {
-    public float BallSpeed { get; set; } = 450f;   // total ball speed in pixels per second, the same at every angle
+    /// <summary>
+    /// The ball's total speed in pixels per second, the same at every angle.
+    /// Set from the player's settings, and goes up each level.
+    /// </summary>
+    public float BallSpeed { get; set; } = 450f;
+    /// <summary>The ball's size, from its centre to its edge.</summary>
     public float Radius { get; set; } = 10;
 
     /// <summary> Horizontal speed in pixels per second.</summary>
@@ -19,6 +23,8 @@ public class Ball : GameObject
     /// <summary>
     /// Creates a ball at a starting position.
     /// </summary>
+    /// /// <param name="startX">Starting X position (the ball's centre).</param>
+    /// <param name="startY">Starting Y position (the ball's centre).</param>
     public Ball(float startX, float startY)
     {
         X = startX;
@@ -83,12 +89,7 @@ public class Ball : GameObject
     /// <returns>True if the ball is fully below the screen, otherwise false.</returns>
     public bool HasFallenOff(float screenHeight)
     {
-        if (Y - Radius >= screenHeight)
-        {
-            return true;
-        }
-
-        return false;
+        return Y - Radius >= screenHeight;
     }
 
     /// <summary>

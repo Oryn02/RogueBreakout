@@ -13,19 +13,27 @@ public class GameDrawable : IDrawable
     /// MainPage passes it in, and can swap it for a new one on New Game.
     /// </summary>
     public GameState State { get; set; }
+
+    // The player's custom ball picture, or null for the plain white ball
     private Microsoft.Maui.Graphics.IImage? _ballImage;
+
+    // True once we've looked for the picture, so the file is only read once
     private bool _imageChecked = false;
+
     /// <summary>
     /// Creates the drawable and gives it the game state to draw from,
     /// so State is never empty when Draw() runs.
     /// </summary>
     /// <param name="state">The current game state (ball, paddle, bricks).</param>
-
     public GameDrawable(GameState state)
     {
         State = state;
     }
 
+    /// <summary>
+    /// Loads the custom ball picture if the player has chosen one.
+    /// If it's missing or broken, the plain white ball is used instead.
+    /// </summary>
     private void LoadBallImage()
     {
         _imageChecked = true;
@@ -86,6 +94,7 @@ public class GameDrawable : IDrawable
         canvas.FillRectangle(State.GamePaddle.X, State.GamePaddle.Y, State.GamePaddle.Width, State.GamePaddle.Height);
 
         canvas.FontColor = Colors.White;
+        // The further behind the shown score is, the bigger the text, so it pops when a brick breaks
         float scoreGap = State.Score - State.DisplayedScore;
         canvas.FontSize = 20 + MathF.Min(10, scoreGap);
         canvas.DrawString($"Score: {(int)State.DisplayedScore}", 10, 30, HorizontalAlignment.Left);
@@ -98,6 +107,13 @@ public class GameDrawable : IDrawable
         else if (State.IsPaused) DrawMessage(canvas, dirtyRect, "PAUSED");
     }
 
+    /// <summary>
+    /// Draws a big message in the middle of the screen, like GAME OVER.
+    /// The text shrinks on narrow screens so it fits on a phone.
+    /// </summary>
+    /// <param name="canvas">The surface we draw on.</param>
+    /// <param name="area">The size of the screen.</param>
+    /// <param name="text">The message to show.</param>
     private void DrawMessage(ICanvas canvas, RectF area, string text)
     {
         canvas.FontColor = Colors.White;
