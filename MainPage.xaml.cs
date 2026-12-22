@@ -115,8 +115,14 @@ public partial class MainPage : ContentPage
             if (_state.GameBall.IsTouching(brick))
             {
                 _state.GameBall.BounceOffBrick(brick);
-                _state.Score += brick.Points;
-                _state.Bricks.Remove(brick);
+                brick.HitsLeft--;
+
+                if (brick.HitsLeft <= 0)
+                {
+                    _state.Score += brick.Points;
+                    _state.Bricks.Remove(brick);
+                }
+
                 break;
             }
         }

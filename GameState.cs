@@ -41,23 +41,30 @@ namespace RogueBreakout
         /// </summary>
         public void BuildBricks(float screenWidth)
         {
-            int rows = Level + 2; // how many rows of bricks
-            int cols = Math.Clamp((int)(screenWidth / 120), 6, 10); // how many bricks per row
+            int rows = Level + 2; // one more row each level
+            int cols = Math.Clamp((int)(screenWidth / 120), 6, 10); // bricks per row
             float gap = 10;
             float top = 60;
             float brickWidth = (screenWidth - (cols + 1) * gap) / cols; // fits the screen
             float brickHeight = 25;
             Color[] rowColours = { Colors.Red, Colors.Orange, Colors.Yellow, Colors.LimeGreen, Colors.DodgerBlue };
 
-            for (int row = 0; row < rows; row++) // was: row < 5
+            for (int row = 0; row < rows; row++)
             {
                 float y = top + row * (brickHeight + gap);
 
-                for (int col = 0; col < cols; col++) // was: col < 8
+                for (int col = 0; col < cols; col++)
                 {
-                    float x = gap + col * (brickWidth + gap);           // 1. work out position
-                    Brick brick = new Brick(x, y, brickWidth, brickHeight);  // 2. make the brick
-                    brick.BrickColor = rowColours[row % rowColours.Length];                 // 3. give it its row's colour
+                    float x = gap + col * (brickWidth + gap);
+                    Brick brick = new Brick(x, y, brickWidth, brickHeight);
+                    brick.BrickColor = rowColours[row % rowColours.Length];
+
+                    // from level 2, some random bricks take 2 hits
+                    if (Level >= 2 && Random.Shared.Next(100) < Level * 10)
+                    {
+                        brick.HitsLeft = 2;
+                    }
+
                     Bricks.Add(brick);
                 }
             }

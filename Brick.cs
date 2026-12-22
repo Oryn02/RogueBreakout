@@ -16,6 +16,7 @@ namespace RogueBreakout
         public int Points { get; set; } = 10;
 
         public Color BrickColor = Colors.Orange;
+        public Color DisplayColor => HitsLeft > 1 ? Colors.Silver : BrickColor;
 
         /// <summary>
         /// Creates a brick at a position and size.

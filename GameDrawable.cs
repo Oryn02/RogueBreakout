@@ -57,7 +57,7 @@ public class GameDrawable : IDrawable
         foreach (Brick brick in State.Bricks)
         {
 
-            canvas.FillColor = brick.BrickColor;
+            canvas.FillColor = brick.DisplayColor;
             canvas.FillRectangle(brick.X, brick.Y, brick.Width, brick.Height);
         }
 
