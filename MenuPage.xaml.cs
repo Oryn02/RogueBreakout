@@ -12,6 +12,11 @@ public partial class MenuPage : ContentPage
         await Shell.Current.GoToAsync("game");
     }
 
+    private async void OnSettingsClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("settings");
+    }
+
     protected override void OnAppearing()
     {
         base.OnAppearing();

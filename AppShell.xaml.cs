@@ -6,6 +6,7 @@
         {
             InitializeComponent();
             Routing.RegisterRoute("game", typeof(MainPage));
+            Routing.RegisterRoute("settings", typeof(SettingsPage));
         }
     }
 }

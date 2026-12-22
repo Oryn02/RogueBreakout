@@ -28,6 +28,10 @@ namespace RogueBreakout
         /// </summary>
         public GameState()
         {
+            SaveData settings = SaveService.Load();
+            Lives = settings.StartingLives;
+            GameBall.BallSpeed = settings.BallSpeed;
+            GamePaddle.Width = settings.PaddleWidth;
         }
 
         /// <summary>

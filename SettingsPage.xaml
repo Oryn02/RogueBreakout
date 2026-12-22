@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RogueBreakout.SettingsPage"
+             Title="Settings">
+
+    <VerticalStackLayout Padding="40" Spacing="15" VerticalOptions="Center">
+
+        <Label Text="{Binding StartingLives, StringFormat='Starting lives: {0:F0}'}" FontSize="20" />
+        <Slider Maximum="5" Minimum="1" Value="{Binding StartingLives}" />
+
+        <Label Text="{Binding BallSpeed, StringFormat='Ball speed: {0:F0}'}" FontSize="20" />
+        <Slider Maximum="800" Minimum="300" Value="{Binding BallSpeed}" />
+
+        <Label Text="{Binding PaddleWidth, StringFormat='Paddle width: {0:F0}'}" FontSize="20" />
+        <Slider Maximum="200" Minimum="60" Value="{Binding PaddleWidth}" />
+
+    </VerticalStackLayout>
+
+</ContentPage>
